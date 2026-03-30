@@ -1,0 +1,60 @@
+﻿@using HMS_EntityLayer.ViewModels
+@model UserHandling
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-success">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">Create User</h4>
+                    </div>
+                    <div class="card-body">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="User.Username" class="form-label fw-bold">User Name</label>
+                            <input asp-for="User.Username" class="form-control" placeholder="Enter your name" />
+                            <span asp-validation-for="User.Username" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="UserDto.Password" class="form-label fw-bold">Password</label>
+                            <input asp-for="UserDto.Password" type="password" class="form-control" placeholder="Enter Password" />
+                            <span asp-validation-for="UserDto.Password" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="User.Role" class="form-label fw-bold">Role</label>
+                            <select asp-for="User.Role" class="form-control">
+                                <option value="" disabled selected>--- Select a Role ---</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Doctor">Doctor</option>
+                                <option value="Receptionist">Receptionist</option>
+                                <option value="Patient">Patient</option>
+                            </select>
+                            <span asp-validation-for="User.Role" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="bi bi-plus-circle"></i> Create
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <a asp-controller="User" asp-action="Index" class="btn btn-outline-primary w-100">
+                                    <i class="bi bi-arrow-left-circle"></i> Back
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,28 @@
+﻿using HMS_EntityLayer.Entities;
+using HMS_EntityLayer.Entities.AuditModels;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HMS_DataAccessLayer.Data
+{
+    public class ApplicationDbContext : DbContext
+    {
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
+
+        DbSet<User> Users { get; set; }
+        DbSet<Patient> Patients { get; set; }
+        DbSet<Doctor> Doctors { get; set; }
+        DbSet<Appointment> Appointments { get; set; }
+        DbSet<Billing> Billings { get; set; } 
+
+        DbSet<UserAudit> UserAudits { get; set; }
+        DbSet<PatientAudit> PatientAudits { get; set; }
+        DbSet<DoctorAudit> DoctorAudits { get; set; }
+        DbSet<AppointmentAudit> AppointmentAudits { get; set; }
+        DbSet<BillingAudit> BillingAudits { get; set; }
+    }
+}

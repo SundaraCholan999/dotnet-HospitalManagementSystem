@@ -1,0 +1,98 @@
+-- 1. CREATE DATABASE
+CREATE DATABASE HospitalDB;
+GO
+
+-- 2. USE DATABASE
+USE HospitalDB;
+GO
+
+
+-- 3. CREATE TABLE: Users
+CREATE TABLE [dbo].[Users] (
+    UserId UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+    Username NVARCHAR(50) NOT NULL,
+    PasswordHash NVARCHAR(500) NOT NULL,
+    Role INT NOT NULL, 
+    CreatedOn DATETIME2 NOT NULL DEFAULT(GETUTCDATE()),
+    IsActive BIT NOT NULL DEFAULT(1)
+);
+GO
+
+
+-- 4. CREATE TABLE: Patients
+CREATE TABLE [dbo].[Patients] (
+    PatientId UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+    UserId UNIQUEIDENTIFIER NOT NULL,
+    PatientName NVARCHAR(100) NOT NULL,
+    DateOfBirth DATE NOT NULL,
+    Gender NVARCHAR(20) NOT NULL,
+    Address NVARCHAR(200) NOT NULL,
+    PhoneNumber NVARCHAR(15) NOT NULL,
+    IsInsured BIT NOT NULL DEFAULT(0),
+    Email NVARCHAR(100) NOT NULL,
+    CreatedOn DATETIME2 NOT NULL DEFAULT(GETUTCDATE()),
+    IsActive BIT NOT NULL DEFAULT(1),
+
+    CONSTRAINT FK_Patient_User FOREIGN KEY (UserId)
+        REFERENCES Users(UserId)
+);
+GO
+
+
+-- 5. CREATE TABLE: Doctors
+CREATE TABLE [dbo].[Doctors] (
+    DoctorId UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+    UserId UNIQUEIDENTIFIER NOT NULL,
+    FirstName NVARCHAR(50) NOT NULL,
+    LastName NVARCHAR(50) NOT NULL,
+    Specialty NVARCHAR(100) NOT NULL,
+    PhoneNumber NVARCHAR(15) NOT NULL,
+    Email NVARCHAR(100) NOT NULL,
+    CreatedOn DATETIME2 NOT NULL DEFAULT(GETUTCDATE()),
+    IsActive BIT NOT NULL DEFAULT(1),
+
+    CONSTRAINT FK_Doctor_User FOREIGN KEY (UserId)
+        REFERENCES Users(UserId)
+);
+GO
+
+
+-- 6. CREATE TABLE: Billing
+CREATE TABLE [dbo].[Billing] (
+    BillingId UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,
+    PatientId UNIQUEIDENTIFIER NOT NULL,
+    Amount DECIMAL(18,2) NOT NULL,
+    BillingDate DATETIME2 NOT NULL DEFAULT(GETUTCDATE()),
+    PaymentMethod INT NOT NULL,
+    PaymentStatus INT NOT NULL,
+    PhoneNumber NVARCHAR(15) NOT NULL,
+    CreatedOn DATETIME2 NOT NULL DEFAULT(GETUTCDATE()),
+
+    CONSTRAINT FK_Billing_Patient FOREIGN KEY (PatientId)
+        REFERENCES Patients(PatientId)
+);
+GO
+
+
+-- 7. CREATE TABLE: Appointments
+CREATE TABLE [dbo].[Appointments] (
+    AppointmentId INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    PatientId UNIQUEIDENTIFIER NOT NULL,
+    DoctorId UNIQUEIDENTIFIER NOT NULL,
+    DepartmentId INT NOT NULL,
+    AppointmentDate DATETIME2 NOT NULL,
+    Reason NVARCHAR(250) NOT NULL,
+    Status INT NOT NULL,
+    CreatedOn DATETIME2 NOT NULL DEFAULT(GETUTCDATE()),
+    IsActive BIT NOT NULL DEFAULT(1),
+
+    CONSTRAINT FK_Appointment_Patient FOREIGN KEY (PatientId)
+        REFERENCES Patients(PatientId),
+
+    CONSTRAINT FK_Appointment_Doctor FOREIGN KEY (DoctorId)
+        REFERENCES Doctors(DoctorId)
+);
+GO
+
+PRINT 'All tables created successfully!';
+GO

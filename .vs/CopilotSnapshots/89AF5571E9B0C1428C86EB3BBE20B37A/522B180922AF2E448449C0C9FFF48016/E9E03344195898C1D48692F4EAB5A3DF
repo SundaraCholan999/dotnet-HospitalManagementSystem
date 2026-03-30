@@ -1,0 +1,155 @@
+﻿@using HMS_EntityLayer.Entities
+@using System.Text.Json
+@model Appointment
+
+@{
+    var minFormatted = DateTime.Now.ToString("yyyy-MM-ddTHH:mm");
+}
+
+<form method="post" asp-action="Edit">
+    <input asp-for="AppointmentId" hidden />
+    @* ensure PatientId is posted even though the select is disabled *@
+    <input asp-for="PatientId" type="hidden" />
+    @Html.AntiForgeryToken()
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">Edit Appointment</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label asp-for="PatientId" class="form-label fw-bold">Patient</label>
+                            <select disabled asp-for="PatientId" class="form-control">
+                                <option value="" disabled="disabled">---Select Patient---</option>
+                                @if (ViewBag.Patients != null)
+                                {
+                                    foreach (var p in (List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.Patients)
+                                    {
+                                        <option value="@p.Value" @(Model.PatientId.ToString() == p.Value ? " selected=\"selected\"" : "")>@p.Text</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="PatientId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DepartmentId" class="form-label fw-bold">Department</label>
+                            <select asp-for="DepartmentId" class="form-control" id="DepartmentId">
+                                <option value="" disabled="disabled">---Select Department---</option>
+                                @if (ViewBag.Departments != null)
+                                {
+                                    foreach (var d in (List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.Departments)
+                                    {
+                                        <option value="@d.Value" @(((int)Model.DepartmentId).ToString() == d.Value ? " selected=\"selected\"" : "")>@d.Text</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DoctorId" class="form-label fw-bold">Doctor</label>
+                            <select asp-for="DoctorId" class="form-control" id="DoctorId">
+                                <option value="" disabled="disabled">---Select Doctor---</option>
+                            </select>
+                            <span asp-validation-for="DoctorId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AppointmentDate" class="form-label fw-bold">Date & Time</label>
+                            <input asp-for="AppointmentDate" type="datetime-local" class="form-control" min="@minFormatted" value="@(Model.AppointmentDate.ToString("yyyy-MM-ddTHH:mm"))" />
+                            <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Reason" class="form-label fw-bold">Reason</label>
+                            <input asp-for="Reason" class="form-control" />
+                            <span asp-validation-for="Reason" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Status" class="form-label fw-bold">Status</label>
+                            <input asp-for="Status" class="form-control" />
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="bi bi-pencil-square"></i> Update
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <a asp-area="Admin" asp-controller="Appointment" asp-action="Index" class="btn btn-outline-primary w-100">
+                                    <i class="bi bi-arrow-left-circle"></i> Back
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function() {
+            const doctors = @Html.Raw(JsonSerializer.Serialize(ViewBag.DoctorsFull ?? new List<object>()));
+            const deptSelect = document.getElementById('DepartmentId');
+            const doctorSelect = document.getElementById('DoctorId');
+            const initialDoctor = '@(Model?.DoctorId.ToString() ?? "")';
+
+            function populateDoctorsForDept(deptVal, preselectId) {
+                doctorSelect.innerHTML = '';
+                const defaultOpt = document.createElement('option');
+                defaultOpt.value = '';
+                defaultOpt.text = '---Select Doctor---';
+                defaultOpt.disabled = true;
+                defaultOpt.selected = true;
+                doctorSelect.appendChild(defaultOpt);
+
+                if (!deptVal) {
+                    doctorSelect.disabled = true;
+                    return;
+                }
+
+                const matched = doctors.filter(d => String(d.Department) === String(deptVal));
+                if (!matched || matched.length === 0) {
+                    const noOpt = document.createElement('option');
+                    noOpt.value = '';
+                    noOpt.text = 'No doctors for selected department';
+                    noOpt.disabled = true;
+                    doctorSelect.appendChild(noOpt);
+                    doctorSelect.disabled = true;
+                    return;
+                }
+
+                matched.forEach(d => {
+                    const opt = document.createElement('option');
+                    opt.value = d.Id;
+                    opt.text = d.Name;
+                    doctorSelect.appendChild(opt);
+                });
+
+                doctorSelect.disabled = false;
+
+                if (preselectId) {
+                    doctorSelect.value = preselectId;
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                const initialDept = deptSelect.value;
+                populateDoctorsForDept(initialDept, initialDoctor);
+            });
+
+            deptSelect.addEventListener('change', function() {
+                populateDoctorsForDept(this.value);
+            });
+        })();
+    </script>
+}

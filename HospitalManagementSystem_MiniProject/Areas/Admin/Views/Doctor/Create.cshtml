@@ -1,0 +1,94 @@
+@using HMS_EntityLayer.Entities
+@using HMS_EntityLayer.Static.Enums
+@model Doctor
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-success">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">Create Doctor</h4>
+                    </div>
+                    <div class="card-body">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="UserId" class="form-label fw-bold">Select User</label>
+
+                            <select asp-for="UserId" class="form-select" asp-items="ViewBag.DoctorUsers">
+                                <option value="">--- Select Patient User ---</option>
+                            </select>
+
+                            <span asp-validation-for="UserId" class="text-danger"></span>
+
+                            <div class="text-end mt-2" style="font-size : 8px ;">
+                                <span>No values in dropdown?</span>
+                                <a class="btn btn-outline-secondary btn-sm ms-2" style="font-size : 8px ;"
+                                   asp-controller="User"
+                                   asp-action="Create">
+                                    Create User
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="FirstName" class="form-label fw-bold">First Name</label>
+                            <input asp-for="FirstName" class="form-control" />
+                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="LastName" class="form-label fw-bold">Last Name</label>
+                            <input asp-for="LastName" class="form-control" />
+                            <span asp-validation-for="LastName" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Specialty" class="form-label fw-bold">Specialty</label>
+                            <select asp-for="Specialty" class="form-control">
+                                <option value="">---Select Specialty---</option>
+                                @foreach(DepartmentEnum st in Enum.GetValues(typeof(DepartmentEnum)))
+                                {
+                                    <option value ="@st">@st</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Specialty" class="text-danger"></span>
+                        </div>
+                        @* <div class="mb-3">
+                            <label asp-for="Specialty" class="form-label fw-bold">Specialty</label>
+                            <input asp-for="Specialty" class="form-control" />
+                            <span asp-validation-for="Specialty" class="text-danger"></span>
+                        </div> *@
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber" class="form-label fw-bold">Contact Number</label>
+                            <input asp-for="PhoneNumber" class="form-control" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-bold">Email</label>
+                            <input asp-for="Email" type="email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="bi bi-plus-circle"></i> Create
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <a asp-area="Admin" asp-controller="Doctor" asp-action="Index" class="btn btn-outline-primary w-100">
+                                    <i class="bi bi-arrow-left-circle"></i> Back
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

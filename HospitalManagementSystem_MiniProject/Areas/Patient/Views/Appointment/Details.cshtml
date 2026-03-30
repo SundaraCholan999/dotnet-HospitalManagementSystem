@@ -1,0 +1,33 @@
+@using HMS_EntityLayer.Entities
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model Appointment
+
+@{
+    var patients = (ViewBag.Patients as List<SelectListItem>) ?? new List<SelectListItem>();
+    var doctors = (ViewBag.Doctors as List<SelectListItem>) ?? new List<SelectListItem>();
+}
+
+<div class="container mt-5 mb-5 modal-dialog-scrollable">
+    <div class="row mb-4">
+        <div class="col-md-6 text-primary fw-bold">
+            <h1>APPOINTMENT DETAILS</h1>
+        </div>
+        <div class="col-md-6 text-center text-lg-center btn btn-primary w-25 pt-2">
+            <a asp-controller="Appointment" asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-arrow-left-circle mr-2"></i>  Back to List
+            </a>
+        </div>
+    </div>
+    <div class="table-responsive shadow-sm">
+        <table class="table table-bordred table-striped align-middle">
+            <tbody>
+                <tr><th>Patient</th><td>@ViewBag.PatientName</td></tr>
+                <tr><th>Doctor</th><td>@(doctors.FirstOrDefault(d => d.Value == Model.DoctorId.ToString())?.Text ?? Model.DoctorId.ToString())</td></tr>
+                <tr><th>Department</th><td>@Model.DepartmentId</td></tr>
+                <tr><th>Date & Time</th><td>@Model.AppointmentDate.ToString("g")</td></tr>
+                <tr><th>Reason</th><td>@Model.Reason</td></tr>
+                <tr><th>Status</th><td>@Model.Status</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>

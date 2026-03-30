@@ -1,0 +1,87 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace HMS_DataAccessLayer.Entities.AuditModels
+{
+    /// <summary>
+    /// Persistable audit record for a Patient entity.
+    /// </summary>
+    public class PatientAudit
+    {
+        [Key]
+        public Guid PatientAuditId { get; set; } = Guid.NewGuid();
+
+        [Required]
+        public Guid PatientId { get; set; }
+
+        [Required]
+        [MaxLength(50)]
+        public string Operation { get; set; } = string.Empty; // Create, Update, Delete
+
+        [MaxLength(100)]
+        public string? FieldName { get; set; }
+
+        public string? OldValue { get; set; }
+
+        public string? NewValue { get; set; }
+
+        [Required]
+        [MaxLength(100)]
+        public string PerformedBy { get; set; } = string.Empty;
+
+        [Required]
+        public DateTime PerformedAt { get; set; } = DateTime.UtcNow;
+
+        /// <summary>
+        /// Factory to create a PatientAudit record from explicit values.
+        /// </summary>
+        public static PatientAudit FromValues(Guid patientId, string operation, string? fieldName, string? oldValue, string? newValue, string performedBy, DateTime? performedAt = null)
+        {
+            return new PatientAudit
+            {
+                PatientAuditId = Guid.NewGuid(),
+                PatientId = patientId,
+                Operation = operation ?? string.Empty,
+                FieldName = fieldName,
+                OldValue = oldValue,
+                NewValue = newValue,
+                PerformedBy = performedBy ?? string.Empty,
+                PerformedAt = performedAt ?? DateTime.UtcNow
+            };
+        }
+
+        /// <summary>
+        /// Lightweight in-namespace model matching an audit entry. Use this if your service layer produces AuditEntry-like objects.
+        /// </summary>
+        public record AuditEntryModel(
+            Guid PatientId,
+            string Operation,
+            string? FieldName,
+            string? OldValue,
+            string? NewValue,
+            string PerformedBy,
+            DateTime PerformedAt
+        );
+
+        /// <summary>
+        /// Factory to create a PatientAudit from an AuditEntryModel.
+        /// </summary>
+        public static PatientAudit FromAuditEntry(AuditEntryModel entry)
+        {
+            if (entry == null) throw new ArgumentNullException(nameof(entry));
+
+            return new PatientAudit
+            {
+                PatientAuditId = Guid.NewGuid(),
+                PatientId = entry.PatientId,
+                Operation = entry.Operation ?? string.Empty,
+                FieldName = entry.FieldName,
+                OldValue = entry.OldValue,
+                NewValue = entry.NewValue,
+                PerformedBy = entry.PerformedBy,
+                PerformedAt = entry.PerformedAt
+            };
+        }
+    }
+}

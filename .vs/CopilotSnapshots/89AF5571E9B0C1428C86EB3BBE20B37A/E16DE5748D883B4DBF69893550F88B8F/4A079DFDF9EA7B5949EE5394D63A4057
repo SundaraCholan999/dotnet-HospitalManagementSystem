@@ -1,0 +1,146 @@
+﻿@using System.Security.Claims
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HMS </title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HospitalManagementSystem_MiniProject.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-primary border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                @{
+                    // determine area name from the authenticated user's role, default to Admin for anonymous/public links
+                    var isAuthenticated = User?.Identity?.IsAuthenticated ?? false;
+                    var role = isAuthenticated ? User.FindFirst(ClaimTypes.Role)?.Value : null;
+                    var areaName = isAuthenticated && !string.IsNullOrEmpty(role) ? role : "Admin";
+                }
+
+                <a class="navbar-brand" asp-area="@areaName" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-hospital"></i>
+                    <b>NxtHospital</b>                    
+                 </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        @* Home and About are visible to everyone *@
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="@areaName" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item cursor">
+                            <a class="nav-link text-light" asp-area="@areaName" asp-controller="Home" asp-action="Aboutus">About Us</a>
+                        </li>
+
+                        @* Role-specific links *@
+                        @if (!isAuthenticated)
+                        {
+                            // public: show basic items only (Home, About). Optionally show Login/Register
+                        }
+                        else if (role == "Admin")
+                        {
+                            <li class="nav-item cursor">
+                                <a class="nav-link text-light" asp-area="@areaName" asp-controller="User" asp-action="Index">Users</a>
+                            </li>
+
+                            <li class="nav-item cursor">
+                                <a class="nav-link text-light" asp-area="@areaName" asp-controller="Patient" asp-action="Index">Patient</a>
+                            </li>
+
+                            <li class="nav-item cursor">
+                                <a class="nav-link text-light" asp-area="@areaName" asp-controller="Doctor" asp-action="Index">Doctors</a>
+                            </li>
+
+                            <li class="nav-item cursor">
+                                <a class="nav-link text-light" asp-area="@areaName" asp-controller="Appointment" asp-action="Index">Appointments</a>
+                            </li>
+
+                            <li class="nav-item cursor">
+                                <a class="nav-link text-light" asp-area="@areaName" asp-controller="Billing" asp-action="Index">Bills</a>
+                            </li>
+                        }
+                        else if (role == "Doctor")
+                        {
+                            // Doctor: exclude Users, Doctor list and Bills
+                            <li class="nav-item cursor">
+                                <a class="nav-link text-light" asp-area="@areaName" asp-controller="Patient" asp-action="Index">Patient</a>
+                            </li>
+
+                            <li class="nav-item cursor">
+                                <a class="nav-link text-light" asp-area="@areaName" asp-controller="Appointment" asp-action="Index">Appointments</a>
+                            </li>
+                        }
+                        else if (role == "Receptionist")
+                        {
+                            // Receptionist: exclude Users, Patients, Doctor
+                            <li class="nav-item cursor">
+                                <a class="nav-link text-light" asp-area="@areaName" asp-controller="Appointment" asp-action="Index">Appointments</a>
+                            </li>
+
+                            <li class="nav-item cursor">
+                                <a class="nav-link text-light" asp-area="@areaName" asp-controller="Billing" asp-action="Index">Bills</a>
+                            </li>
+                        }
+                        else if (role == "Patient")
+                        {
+                            // Patient: only Home, About Us, Appointments
+                            <li class="nav-item cursor">
+                                <a class="nav-link text-light" asp-area="@areaName" asp-controller="Appointment" asp-action="Index">Appointments</a>
+                            </li>
+                        }
+                        else
+                        {
+                            // fallback: show appointments link
+                            <li class="nav-item cursor">
+                                <a class="nav-link text-light" asp-area="@areaName" asp-controller="Appointment" asp-action="Index">Appointments</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav">
+                        @if (!isAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Account" asp-action="Login">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Account" asp-action="Register">Register</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-link nav-link text-light">Logout (@User.Identity.Name)</button>
+                                </form>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted bg-opacity-75">
+        <div class="container text-center  text-dark">
+            <b>NxtHospital</b> by SUJITH K
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,138 @@
+@using HMS_EntityLayer.Entities
+@using System.Text.Json
+@using HMS_EntityLayer.Static.Enums
+@model Appointment
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+
+                <div class="card shadow-sm">
+
+                    <div class="card-header bg-primary text-white text-center">
+                        <h5 class="mb-0">Create Appointment</h5>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        @* <div class="mb-3">
+                            <label asp-for="PatientId" class="form-label"></label>
+                            <select asp-for="PatientId" class="form-select">
+                                <option value="">--- Select Patient ---</option>
+                                @foreach (var p in ViewBag.Patients)
+                                {
+                                    <option value="@p.Value">@p.Text</option>
+                                }
+                            </select>
+                            <span asp-validation-for="PatientId" class="text-danger"></span>
+                        </div> *@
+
+                        <div class="mb-3">
+                            <label asp-for="DepartmentId" class="form-label"></label>
+                            <select asp-for="DepartmentId" id="DepartmentId" class="form-select">
+                                <option value="">--- Select Department ---</option>
+                                @foreach (var d in ViewBag.Departments)
+                                {
+                                    <option value="@d.Value">@d.Text</option>
+                                }
+                            </select>
+                            <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DoctorId" class="form-label"></label>
+                            <select asp-for="DoctorId" id="DoctorId" class="form-select">
+                                <option value="">--- Select Doctor ---</option>
+                            </select>
+                            <span asp-validation-for="DoctorId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AppointmentDate" class="form-label"></label>
+
+                            <input asp-for="AppointmentDate"
+                                   type="datetime-local"
+                                   class="form-control"
+                                   min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")"
+                                   max="@DateTime.Now.AddMonths(2).ToString("yyyy-MM-ddTHH:mm")" />
+
+                            <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label asp-for="Reason" class="form-label"></label>
+                            <input asp-for="Reason" class="form-control" />
+                            <span asp-validation-for="Reason" class="text-danger"></span>
+                        </div>
+
+                        @* <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select asp-for="Status" class="form-select">
+                                <option value="">--- Select Status ---</option>
+                                @foreach (AppointmentStatusEnum st in Enum.GetValues(typeof(AppointmentStatusEnum)))
+                                {
+                                    <option value="@((int)st)">@st</option>
+                                }
+                            </select>
+                        </div> *@
+
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-2">
+                                <button type="submit" class="btn btn-primary w-100">Create</button>
+                            </div>
+                            <div class="col-md-6">
+                                <a asp-area="Admin" asp-controller="Appointment" asp-action="Index" class="btn btn-outline-secondary w-100">
+                                    Back
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        (function () {
+            const doctors = @Html.Raw(JsonSerializer.Serialize(ViewBag.DoctorsFull));
+            const deptSelect = document.getElementById("DepartmentId");
+            const doctorSelect = document.getElementById("DoctorId");
+
+            function loadDoctors(dept) {
+                doctorSelect.innerHTML = '<option value="">--- Select Doctor ---</option>';
+
+                if (!dept) {
+                    doctorSelect.disabled = true;
+                    return;
+                }
+
+                const filtered = doctors.filter(d => d.Department == dept);
+
+                filtered.forEach(d => {
+                    const opt = document.createElement("option");
+                    opt.value = d.Id;
+                    opt.text = d.Name;
+                    doctorSelect.appendChild(opt);
+                });
+
+                doctorSelect.disabled = filtered.length === 0;
+            }
+
+            deptSelect.addEventListener("change", function () {
+                loadDoctors(this.value);
+            });
+        })();
+    </script>
+}

@@ -1,0 +1,178 @@
+﻿using HMS_DataAccessLayer.Repository.GenericRepository;
+using HMS_EntityLayer.Entities;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using HMS_EntityLayer.Entities;
+using HMS_EntityLayer.ViewModels;
+using HMS_EntityLayer.DtoModels;
+using HospitalManagementSystem_MiniProject.CommonFunctions;
+
+namespace HospitalManagementSystem_MiniProject.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class UserController : Controller
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        public UserController(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+        public ActionResult Index()
+        {
+            try
+            {
+                IEnumerable<User> users = _unitOfWork.Users.GetAll();
+                return View(users);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+        public ActionResult Details(Guid id)
+        {
+            try
+            {
+                if (id == Guid.Empty)
+                {
+                    return NotFound();
+                }
+                User userObj = _unitOfWork.Users.Get(u => u.UserId == id);
+                return View(userObj);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        public ActionResult Create()
+        {
+            UserHandling userViewModel = new UserHandling
+            {
+                User = new User(),
+                UserDto = new UserDto()
+            };
+            return View(userViewModel);
+        }
+
+        [HttpPost]
+        public ActionResult Create(UserHandling UserHandlingObj)
+        {
+            try
+            {
+                if (UserHandlingObj.UserDto == null || UserHandlingObj.User == null)
+                {
+                    return View();
+                }
+
+                string plainPassword = UserHandlingObj?.UserDto?.Password ?? string.Empty;
+                string encryptedPassword = PasswordHashing.EncryptPassword(plainPassword);
+
+                UserHandlingObj.User.PasswordHash = encryptedPassword;
+
+                //if (ModelState.IsValid == false)
+                //    return BadRequest(); UserDto userName is null so Validation fails
+
+                _unitOfWork.Users.Add(UserHandlingObj.User);
+                _unitOfWork.saveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return NotFound();
+            }
+        }
+
+        public ActionResult Edit(Guid id)       
+        {
+            try
+            {
+                if (id == Guid.Empty)
+                {
+                    return NotFound();
+                }
+                User userObj = _unitOfWork.Users.Get(u => u.UserId == id);
+                return View(userObj);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        [HttpPost]
+        public ActionResult Edit(User userObj)
+        {
+            try
+            {
+                if (userObj == null)
+                {
+                    return BadRequest();
+                }
+                if (ModelState.IsValid == false)
+                {
+                    return View(userObj);
+                }
+                _unitOfWork.Users.Update(userObj);
+                _unitOfWork.saveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return NotFound();
+            }
+        }
+
+        public IActionResult Delete(Guid id)
+        {
+            try
+            {
+                if (id == Guid.Empty)
+                {
+                    return NotFound();
+                }
+                User userObjToBeDeleted = _unitOfWork.Users.Get(u => u.UserId == id);
+                return View(userObjToBeDeleted);
+                //return Json(userObjToBeDeleted);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        [HttpPost,ActionName("Delete")]
+        public IActionResult DeletePost(Guid id)
+        {
+            try
+            {
+                if (id == Guid.Empty)
+                {
+                    return NotFound();
+                }
+                User userObjToBeDeleted = _unitOfWork.Users.Get(u => u.UserId == id);
+                if (userObjToBeDeleted == null)
+                {
+                    return NotFound();
+                }
+                userObjToBeDeleted.IsActive = false;
+                //_unitOfWork.Users.Remove(userObjToBeDeleted);
+                _unitOfWork.Users.Update(userObjToBeDeleted);
+                _unitOfWork.saveChanges();
+                return Re(); // (new { success = true, message = "User deleted successfully." });
+            }
+            catch
+            {
+                return View(); // (new { success = false, message = "Error while deleting user." });
+            }
+        }
+
+        [HttpGet]
+        public IActionResult Audit(Guid id)
+        {
+            // Get Aduit data of that The user and Redirect
+            return null;
+        }
+    }
+}

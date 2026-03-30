@@ -1,0 +1,50 @@
+@using HMS_EntityLayer.Entities
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model Appointment
+
+@{
+    var patients = (ViewBag.Patients as List<SelectListItem>) ?? new List<SelectListItem>();
+    var doctors = (ViewBag.Doctors as List<SelectListItem>) ?? new List<SelectListItem>();
+}
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="AppointmentId" hidden />
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-danger">
+                    <div class="card-header bg-danger text-white">
+                        <h4 class="mb-0">Delete Appointment</h4>
+                    </div>
+                    <div class="card-body">
+                        <p>Are you sure you want to delete this appointment?</p>
+                        <dl class="row">
+                            <dt class="col-sm-4">Patient</dt>
+                            <dd class="col-sm-8">@(patients.FirstOrDefault(p => p.Value == Model.PatientId.ToString())?.Text ?? Model.PatientId.ToString())</dd>
+
+                            <dt class="col-sm-4">Doctor</dt>
+                            <dd class="col-sm-8">@(doctors.FirstOrDefault(d => d.Value == Model.DoctorId.ToString())?.Text ?? Model.DoctorId.ToString())</dd>
+
+                            <dt class="col-sm-4">Date & Time</dt>
+                            <dd class="col-sm-8">@Model.AppointmentDate.ToString("g")</dd>
+
+                            <dt class="col-sm-4">Reason</dt>
+                            <dd class="col-sm-8">@Model.Reason</dd>
+                        </dl>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-danger w-100">Delete</button>
+                            </div>
+                            <div class="col-md-6">
+                                <a asp-area="Admin" asp-controller="Appointment" asp-action="Index" class="btn btn-outline-primary w-100">Cancel</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,29 @@
+﻿using HMS_EntityLayer.Static.Enums;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HMS_EntityLayer.Entities
+{
+    public class User
+    {
+        [Key]
+        public Guid UserId { get; set; } = Guid.NewGuid();
+        [Required , DisplayName("User Name")]
+        public string Username { get; set; } = string.Empty;
+        [Required]
+        [ValidateNever]
+        public string PasswordHash { get; set; } = string.Empty;
+        [Required]
+        public UserRolesEnum Role { get; set; } = UserRolesEnum.Patient;
+        [Required]
+        public DateTime CreatedOn { get; set; } = DateTime.Now;
+        [Required]
+        public bool IsActive { get; set; } = true;
+    }
+}

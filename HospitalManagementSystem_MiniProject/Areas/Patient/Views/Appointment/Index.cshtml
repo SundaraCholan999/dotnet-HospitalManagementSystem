@@ -1,0 +1,193 @@
+@using HMS_EntityLayer.DtoModels
+@using HMS_EntityLayer.Entities
+@using HMS_EntityLayer.Static.Enums
+@model PaginatedList<Appointment>
+
+@{
+    var doctorsList = (ViewBag.Doctors as List<SelectListItem>) ?? new List<SelectListItem>();
+    var patientsList = (ViewBag.Patients as List<SelectListItem>) ?? new List<SelectListItem>();
+
+    var depList = ViewBag.Departments as List<SelectListItem>;
+    var statusList = ViewBag.StatusList as List<SelectListItem>;
+}
+
+<div class="container mt-5 mb-5 modal-dialog-scrollable">
+
+    <div class="row mb-4">
+        <div class="col-md-6 text-primary fw-bold">
+            <h1>APPOINTMENT LIST</h1>
+        </div>
+        <div class="col-md-6 text-end">
+            <a asp-controller="Appointment" asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle mr-2"></i> Create New Appointment
+            </a>
+        </div>
+    </div>
+
+    @* <form method="get" class="row mb-4">
+
+        <div class="col-md-3">
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Search appointment..."
+                   value="@ViewBag.Search" />
+        </div>
+
+        <div class="col-md-2">
+            <select name="departmentId" class="form-control">
+                <option value="">-- All Departments --</option>
+                @foreach (var d in depList)
+                {
+                    <option value="@d.Value"
+                            selected="@(ViewBag.FilterDepartment != null && ViewBag.FilterDepartment.ToString() == d.Value)">
+                        @d.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <select name="status" class="form-control">
+                <option value="">-- All Status --</option>
+                @foreach (var s in statusList)
+                {
+                    <option value="@s.Value"
+                            selected="@(ViewBag.FilterStatus != null && ViewBag.FilterStatus.ToString() == s.Value)">
+                        @s.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <input type="date"
+                   name="fromDate"
+                   value="@ViewBag.FromDate"
+                   class="form-control" />
+        </div>
+
+        <div class="col-md-2">
+            <input type="date"
+                   name="toDate"
+                   value="@ViewBag.ToDate"
+                   class="form-control" />
+        </div>
+
+        <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-primary">Apply</button>
+        </div>
+
+    </form> *@
+
+    <div class="table-responsive shadow-sm">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-primary">
+                <tr class="text-center">
+                    @* <th>Patient</th> *@
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th> @*Edit Me*@
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var obj in Model)
+                {
+                    var doctorName = ViewBag.DoctorMap.ContainsKey(obj.DoctorId)
+                    ? ViewBag.DoctorMap[obj.DoctorId]
+                    : obj.DoctorId.ToString();
+
+                    var patientName = ViewBag.PatientMap.ContainsKey(obj.PatientId)
+                    ? ViewBag.PatientMap[obj.PatientId]
+                    : obj.PatientId.ToString();
+
+                    <tr class="text-center">
+                        @* <td>@patientName</td> *@
+                        <td>@doctorName</td>
+                        <td>@obj.DepartmentId.ToString()</td>
+                        <td>@obj.AppointmentDate.ToString("g")</td>
+                        <td>@obj.Reason</td>
+                        <td>@obj.Status</td>
+                        <td>
+                            <div class="btn-group">
+                                @* <a asp-controller="Appointment" asp-action="Edit"
+                                   asp-route-id="@obj.AppointmentId"
+                                   class="btn btn-outline-primary">
+                                    Edit
+                                </a> *@
+
+                                @* <a asp-controller="Appointment" asp-action="Delete"
+                                   asp-route-id="@obj.AppointmentId"
+                                   class="btn btn-outline-danger">
+                                    Delete
+                                </a> *@
+
+                                <a asp-controller="Appointment" asp-action="Details"
+                                   asp-route-id="@obj.AppointmentId"
+                                   class="btn btn-outline-secondary">
+                                    View
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+
+        <div class="d-flex justify-content-center mt-4">
+            <nav aria-label="Appointment pagination">
+                <ul class="pagination">
+
+                    <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@(Model.PageIndex - 1)">
+                           @* asp-route-search="@ViewBag.Search"
+                           asp-route-departmentId="@ViewBag.FilterDepartment"
+                           asp-route-status="@ViewBag.FilterStatus"
+                           asp-route-fromDate="@ViewBag.FromDate"
+                           asp-route-toDate="@ViewBag.ToDate"> *@
+                            Previous
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-page="@i">
+                               @* asp-route-search="@ViewBag.Search"
+                               asp-route-departmentId="@ViewBag.FilterDepartment"
+                               asp-route-status="@ViewBag.FilterStatus"
+                               asp-route-fromDate="@ViewBag.FromDate"
+                               asp-route-toDate="@ViewBag.ToDate"> *@
+                                @i
+                            </a>
+                        </li>
+                    }
+
+                    <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@(Model.PageIndex + 1)">
+                           @* asp-route-search="@ViewBag.Search"
+                           asp-route-departmentId="@ViewBag.FilterDepartment"
+                           asp-route-status="@ViewBag.FilterStatus"
+                           asp-route-fromDate="@ViewBag.FromDate"
+                           asp-route-toDate="@ViewBag.ToDate"> *@
+                            Next
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+
+    </div>
+</div>

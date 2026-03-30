@@ -1,0 +1,14 @@
+﻿using HMS_EntityLayer.Entities;
+using Microsoft.AspNetCore.Identity;
+
+namespace HospitalManagementSystem_MiniProject.CommonFunctions
+{
+    public class PasswordHashing
+    {
+        public static string EncryptPassword(string password)
+        {
+            var hashedPassword = new PasswordHasher<User()
+                .HashPassword()
+        }
+    }
+}

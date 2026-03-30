@@ -1,0 +1,142 @@
+@using HMS_EntityLayer.DtoModels
+@using HMS_EntityLayer.Entities
+@using HMS_EntityLayer.Static.Enums
+@model PaginatedList<Doctor>
+
+<div class="container mt-5 mb-5 modal-dialog-scrollable">
+    <div class="row mb-4">
+        <div class="col-md-6 text-primary fw-bold">
+            <h1>DOCTOR LIST</h1>
+        </div>
+        <div class="col-md-6 text-center text-lg-center btn btn-primary w-25 pt-2">
+            <a asp-area="Admin" asp-controller="Doctor" asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle mr-2"></i> Create New Doctor
+            </a>
+        </div>
+    </div>
+
+    <div class="table-responsive shadow-sm">
+
+        <form method="get" class="row mb-3">
+
+            <div class="col-md-4">
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       placeholder="Search by Name"
+                       value="@ViewBag.Search" />
+            </div>
+
+            <div class="col-md-3">
+                <select name="depart" class="form-control">
+                    <option value="">-- All Department --</option>
+
+                    @foreach (DepartmentEnum r in Enum.GetValues(typeof(DepartmentEnum)))
+                    {
+                        var rValue = ((int)r).ToString();
+                        <option value="@rValue"
+                                selected="@(ViewBag.Department != null && ViewBag.Department.ToString() == rValue)">
+                            @r
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Apply</button>
+            </div>
+            <div class="col-md-3 text-primary text-sm-end">
+                <span>Number of Doctor Record : @ViewBag.DoctorCount</span>
+                <span>Number of Pending Record : @ViewBag.PendingDoctor</span>
+            </div>
+
+        </form>
+
+
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-primary">
+                <tr class="text-center">
+                    <th>Name</th>
+                    <th>Specialty</th>
+                    <th>Contact</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var obj in Model)
+                {
+                    <tr class="text-center">
+                        <td>@obj.FirstName @obj.LastName</td>
+                        <td>@obj.Specialty</td>
+                        <td>@obj.PhoneNumber</td>
+
+                        <td class="text-center">
+                            <div class="btn-group p-1" role="group">
+
+                                <a asp-controller="Doctor"
+                                   asp-action="Edit"
+                                   asp-route-id="@obj.DoctorId"
+                                   class="btn btn-outline-primary">
+                                    <i class="bi bi-pencil-square"></i> Edit
+                                </a>
+
+                                <a asp-controller="Doctor"
+                                   asp-action="Delete"
+                                   asp-route-id="@obj.DoctorId"
+                                   class="btn btn-outline-danger">
+                                    <i class="bi bi-trash3"></i> Delete
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+
+        <!-- PAGINATION -->
+        <div class="d-flex justify-content-center mt-4">
+            <nav aria-label="User pagination">
+                <ul class="pagination">
+
+                    <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@(Model.PageIndex - 1)"
+                           asp-route-depart="@ViewBag.Department"
+                           asp-route-search="@ViewBag.Search">
+                            Previous
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-page="@i"
+                               asp-route-depart="@ViewBag.Department"
+                               asp-route-search="@ViewBag.Search">
+                                @i
+                            </a>
+                        </li>
+                    }
+
+                    <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@(Model.PageIndex + 1)"
+                           asp-route-depart="@ViewBag.Department"
+                           asp-route-search="@ViewBag.Search">
+                            Next
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+
+    </div>
+</div>

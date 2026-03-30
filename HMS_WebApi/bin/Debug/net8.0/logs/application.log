@@ -1,0 +1,6 @@
+2026-01-12 13:54:21,521 [7] ERROR HMS_WebApi.Controllers.PatientController - Error loading patients by Dcotor
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at HMS_WebApi.Controllers.PatientController.GetPatientsByDoctorId(Guid userId, String gender, String search, Int32 pageNumber)
+2026-01-12 13:55:28,632 [9] ERROR HMS_WebApi.Controllers.PatientController - Error loading patients by Dcotor
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at HMS_WebApi.Controllers.PatientController.GetPatientsByDoctorId(Guid userId, String gender, String search, Int32 pageNumber)

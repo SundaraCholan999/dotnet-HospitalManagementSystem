@@ -1,0 +1,148 @@
+@using HMS_EntityLayer.DtoModels
+@using HMS_EntityLayer.Entities
+@model PaginatedList<Patient>
+
+@{
+    var genderValue = ViewBag.gender;
+}
+
+<div class="container mt-5 mb-5 modal-dialog-scrollable">
+    <div class="row mb-4">
+        <div class="col-md-6 text-primary fw-bold">
+            <h1>PATIENT LIST</h1>
+        </div>
+        <div class="col-md-6 text-center text-lg-center btn btn-primary w-25 pt-2">
+            <a asp-area = "Admin" asp-controller="Patient" asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle mr-2"></i>  Create New Patient
+            </a>
+        </div>
+    </div>
+    <div class="table-responsive shadow-sm">
+        @* <form method="get" asp-area="Admin" asp-controller="Patient" asp-action="Index" class="mb-3">
+            <div class="input-group">
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       placeholder="Search by name"
+                       value="@ViewBag.Search" />
+
+                <button class="btn btn-primary" type="submit">
+                    <i class="bi bi-search"></i> Search
+                </button>
+            </div>
+        </form> *@
+        <form method="get" class="row mb-3">
+
+    <div class="col-md-4">
+        <input type="text"
+               name="search"
+               class="form-control"
+               placeholder="Search by Patient Name"
+               value="@ViewBag.Search" />
+    </div>
+
+    <div class="col-md-3">
+                <select name="gender" class="form-control">
+                    <option value="">-- All Genders --</option>
+
+                    <option value="Male"
+                            selected="@(genderValue == "Male" ? "selected" : null)">
+                        Male
+                    </option>
+
+                    <option value="Female"
+                            selected="@(genderValue == "Female" ? "selected" : null)">
+                        Female
+                    </option>
+                    <option value="Other"
+                            selected="@(genderValue == "Other" ? "selected" : null)">
+                        Other
+                    </option>
+                </select>
+
+
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Apply</button>
+    </div>
+    <div class="col-md-3 text-primary text-sm-end">
+        <p class=" mb-0"> Number of Patients Records : @ViewBag.PatientCount</p>
+        <p class="mt-0">Number of Pending Records : @ViewBag.PendingPatients</p>
+    </div>
+
+</form>
+
+        <table class="table table-bordred table-striped align-middle">
+            <thead class="table-primary">
+                <tr class="text-center">
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Contact</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var obj in Model)
+                {
+                    <tr class="text-center">
+                        <td>@obj.PatientName</td>
+                        <td>@obj.Gender</td>
+                        <td>@obj.PhoneNumber</td>
+                        <td class="text-center">
+                            <div class="btn-group p-1" role="group">
+                                <a asp-controller="Patient" asp-action="Edit" asp-route-id="@obj.PatientId" class="btn btn-outline-primary">
+                                    <i class="bi bi-pencil-square"></i> Edit
+                                </a>
+                                <a asp-controller="Patient" asp-action="Delete" asp-route-id="@obj.PatientId" class="btn btn-outline-danger">
+                                    <i class="bi bi-trash3"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center mt-4">
+            <nav aria-label="User pagination">
+                <ul class="pagination">
+
+                    <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@(Model.PageIndex - 1)"
+                           asp-route-gender="@ViewBag.Gender"
+                           asp-route-search="@ViewBag.Search">
+                            Previous
+                        </a>
+                    </li>
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-page="@i"
+                               asp-route-search="@ViewBag.Search"
+                               asp-route-gender = "@ViewBag.Gender" >
+                                @i
+                            </a>
+                        </li>
+                    }
+                    <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@(Model.PageIndex + 1)"
+                           asp-route-search="@ViewBag.Search"
+                            asp-route-gender = "@ViewBag.Gender" >
+
+                            Next
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+        </div>
+    </div>
+
+</div>

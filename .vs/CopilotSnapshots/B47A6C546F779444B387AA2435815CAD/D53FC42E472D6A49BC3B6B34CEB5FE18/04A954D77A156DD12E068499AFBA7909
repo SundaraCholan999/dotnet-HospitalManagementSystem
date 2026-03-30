@@ -1,0 +1,57 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using HMS_DataAccessLayer.Entities;
+
+namespace HMS_DataAccessLayer.Entities.AuditModels
+{
+    public class PatientAudit
+    {
+        [Key]
+        public Guid PatientAuditId { get; set; } = Guid.NewGuid();
+
+        [Required]
+        public Guid PatientId { get; set; }
+
+        [Required]
+        [MaxLength(50)]
+        public string Operation { get; set; } = string.Empty; // Create, Update, Delete
+
+        [MaxLength(100)]
+        public string? FieldName { get; set; }
+
+        public string? OldValue { get; set; }
+
+        public string? NewValue { get; set; }
+
+        [Required]
+        [MaxLength(100)]
+        public string PerformedBy { get; set; } = string.Empty;
+
+        [Required]
+        public DateTime PerformedAt { get; set; } = DateTime.UtcNow;
+
+        // Optional navigation property if you want EF Core relationship
+        // public Patient? Patient { get; set; }
+
+        /// <summary>
+        /// Factory to create a PatientAudit record from the Patient.AuditEntry record.
+        /// </summary>
+        public static PatientAudit FromAuditEntry(Patient.AuditEntry entry)
+        {
+            if (entry == null) throw new ArgumentNullException(nameof(entry));
+
+            return new PatientAudit
+            {
+                PatientAuditId = Guid.NewGuid(),
+                PatientId = entry.PatientId,
+                Operation = entry.Operation ?? string.Empty,
+                FieldName = entry.FieldName,
+                OldValue = entry.OldValue,
+                NewValue = entry.NewValue,
+                PerformedBy = entry.PerformedBy,
+                PerformedAt = entry.PerformedAt
+            };
+        }
+    }
+}

@@ -1,0 +1,25 @@
+HMS Auth Implementation
+
+auth Guard
+access Validator
+
+Phase 1 — Security :
+JWT claims usage
+Role-based API protection
+UserId extraction from token
+Route guards
+
+Phase 2 — Backend Rule Enforcement :
+Restrict data by role
+Filter by logged-in user
+Prevent illegal writes
+
+Phase 3 — Testing :
+Flow testing
+Edge case handling
+
+Phase 4 — UX polish :
+alerts, empty states
+
+Phase 5 - Fix Responsiveness
+Test the application in different screen sizes

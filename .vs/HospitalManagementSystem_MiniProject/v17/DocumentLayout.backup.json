@@ -1,0 +1,105 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\SujithK\\source\\repos\\HospitalManagementSystem_MiniProject\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9F0FD96A-BC9D-498A-ACBE-4C927CE33E78}|HMS_WebApi\\HMS_WebApi.csproj|c:\\users\\sujithk\\source\\repos\\hospitalmanagementsystem_miniproject\\hms_webapi\\controllers\\appointmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F0FD96A-BC9D-498A-ACBE-4C927CE33E78}|HMS_WebApi\\HMS_WebApi.csproj|solutionrelative:hms_webapi\\controllers\\appointmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F0FD96A-BC9D-498A-ACBE-4C927CE33E78}|HMS_WebApi\\HMS_WebApi.csproj|c:\\users\\sujithk\\source\\repos\\hospitalmanagementsystem_miniproject\\hms_webapi\\controllers\\patientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F0FD96A-BC9D-498A-ACBE-4C927CE33E78}|HMS_WebApi\\HMS_WebApi.csproj|solutionrelative:hms_webapi\\controllers\\patientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9F0FD96A-BC9D-498A-ACBE-4C927CE33E78}|HMS_WebApi\\HMS_WebApi.csproj|c:\\users\\sujithk\\source\\repos\\hospitalmanagementsystem_miniproject\\hms_webapi\\controllers\\doctorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9F0FD96A-BC9D-498A-ACBE-4C927CE33E78}|HMS_WebApi\\HMS_WebApi.csproj|solutionrelative:hms_webapi\\controllers\\doctorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B84D651-5C90-4D89-9C58-7CFE7545221D}|HospitalManagementSystem_MiniProject\\HospitalManagementSystem_MiniProject.csproj|c:\\users\\sujithk\\source\\repos\\hospitalmanagementsystem_miniproject\\hospitalmanagementsystem_miniproject\\areas\\receptionist\\views\\appointment\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4B84D651-5C90-4D89-9C58-7CFE7545221D}|HospitalManagementSystem_MiniProject\\HospitalManagementSystem_MiniProject.csproj|solutionrelative:hospitalmanagementsystem_miniproject\\areas\\receptionist\\views\\appointment\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4B84D651-5C90-4D89-9C58-7CFE7545221D}|HospitalManagementSystem_MiniProject\\HospitalManagementSystem_MiniProject.csproj|c:\\users\\sujithk\\source\\repos\\hospitalmanagementsystem_miniproject\\hospitalmanagementsystem_miniproject\\areas\\doctor\\views\\appointment\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4B84D651-5C90-4D89-9C58-7CFE7545221D}|HospitalManagementSystem_MiniProject\\HospitalManagementSystem_MiniProject.csproj|solutionrelative:hospitalmanagementsystem_miniproject\\areas\\doctor\\views\\appointment\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 385,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PatientController.cs",
+              "DocumentMoniker": "C:\\Users\\SujithK\\source\\repos\\HospitalManagementSystem_MiniProject\\HMS_WebApi\\Controllers\\PatientController.cs",
+              "RelativeDocumentMoniker": "HMS_WebApi\\Controllers\\PatientController.cs",
+              "ToolTip": "C:\\Users\\SujithK\\source\\repos\\HospitalManagementSystem_MiniProject\\HMS_WebApi\\Controllers\\PatientController.cs",
+              "RelativeToolTip": "HMS_WebApi\\Controllers\\PatientController.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAowFAAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T05:59:17.975Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DoctorController.cs",
+              "DocumentMoniker": "C:\\Users\\SujithK\\source\\repos\\HospitalManagementSystem_MiniProject\\HMS_WebApi\\Controllers\\DoctorController.cs",
+              "RelativeDocumentMoniker": "HMS_WebApi\\Controllers\\DoctorController.cs",
+              "ToolTip": "C:\\Users\\SujithK\\source\\repos\\HospitalManagementSystem_MiniProject\\HMS_WebApi\\Controllers\\DoctorController.cs",
+              "RelativeToolTip": "HMS_WebApi\\Controllers\\DoctorController.cs",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAwwI4AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T05:44:56.67Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\SujithK\\source\\repos\\HospitalManagementSystem_MiniProject\\HospitalManagementSystem_MiniProject\\Areas\\Receptionist\\Views\\Appointment\\Create.cshtml",
+              "RelativeDocumentMoniker": "HospitalManagementSystem_MiniProject\\Areas\\Receptionist\\Views\\Appointment\\Create.cshtml",
+              "ToolTip": "C:\\Users\\SujithK\\source\\repos\\HospitalManagementSystem_MiniProject\\HospitalManagementSystem_MiniProject\\Areas\\Receptionist\\Views\\Appointment\\Create.cshtml",
+              "RelativeToolTip": "HospitalManagementSystem_MiniProject\\Areas\\Receptionist\\Views\\Appointment\\Create.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAEoAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T11:54:26.412Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\SujithK\\source\\repos\\HospitalManagementSystem_MiniProject\\HospitalManagementSystem_MiniProject\\Areas\\Doctor\\Views\\Appointment\\Create.cshtml",
+              "RelativeDocumentMoniker": "HospitalManagementSystem_MiniProject\\Areas\\Doctor\\Views\\Appointment\\Create.cshtml",
+              "ToolTip": "C:\\Users\\SujithK\\source\\repos\\HospitalManagementSystem_MiniProject\\HospitalManagementSystem_MiniProject\\Areas\\Doctor\\Views\\Appointment\\Create.cshtml",
+              "RelativeToolTip": "HospitalManagementSystem_MiniProject\\Areas\\Doctor\\Views\\Appointment\\Create.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAAEMAAABjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T11:51:51.871Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AppointmentController.cs",
+              "DocumentMoniker": "C:\\Users\\SujithK\\source\\repos\\HospitalManagementSystem_MiniProject\\HMS_WebApi\\Controllers\\AppointmentController.cs",
+              "RelativeDocumentMoniker": "HMS_WebApi\\Controllers\\AppointmentController.cs",
+              "ToolTip": "C:\\Users\\SujithK\\source\\repos\\HospitalManagementSystem_MiniProject\\HMS_WebApi\\Controllers\\AppointmentController.cs",
+              "RelativeToolTip": "HMS_WebApi\\Controllers\\AppointmentController.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAowL8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T10:51:14.587Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

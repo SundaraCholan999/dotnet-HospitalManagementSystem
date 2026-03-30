@@ -1,0 +1,50 @@
+@using HMS_EntityLayer.Entities
+@model User
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="UserId" type="hidden" />
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-danger">
+                    <div class="card-header bg-danger text-white">
+                        <h4 class="mb-0">Delete User</h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">Are you sure you want to delete the following user?</p>
+
+                        <dl class="row">
+                            <dt class="col-sm-3">User Name</dt>
+                            <dd class="col-sm-9">@Model.Username</dd>
+
+                            <dt class="col-sm-3">Role</dt>
+                            <dd class="col-sm-9">@Model.Role</dd>
+
+                            <dt class="col-sm-3">Created On</dt>
+                            <dd class="col-sm-9">@Model.CreatedOn.ToString("g")</dd>
+                        </dl>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-danger w-100">
+                                    <i class="bi bi-trash3"></i> Delete
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <a asp-controller="User" asp-action="Index" class="btn btn-outline-secondary w-100">
+                                    <i class="bi bi-arrow-left-circle"></i> Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

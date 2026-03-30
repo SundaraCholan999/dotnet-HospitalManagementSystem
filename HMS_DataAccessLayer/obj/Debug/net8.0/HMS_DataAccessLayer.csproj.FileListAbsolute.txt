@@ -1,0 +1,17 @@
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\bin\Debug\net8.0\HMS_DataAccessLayer.deps.json
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\bin\Debug\net8.0\HMS_DataAccessLayer.runtimeconfig.json
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\bin\Debug\net8.0\HMS_DataAccessLayer.dll
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\bin\Debug\net8.0\HMS_DataAccessLayer.pdb
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\bin\Debug\net8.0\HMS_EntityLayer.dll
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\bin\Debug\net8.0\HMS_EntityLayer.pdb
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\obj\Debug\net8.0\HMS_DataAccessLayer.csproj.AssemblyReference.cache
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\obj\Debug\net8.0\HMS_DataAccessLayer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\obj\Debug\net8.0\HMS_DataAccessLayer.AssemblyInfoInputs.cache
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\obj\Debug\net8.0\HMS_DataAccessLayer.AssemblyInfo.cs
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\obj\Debug\net8.0\HMS_DataAccessLayer.csproj.CoreCompileInputs.cache
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\obj\Debug\net8.0\HMS_Data.9C1FA21E.Up2Date
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\obj\Debug\net8.0\HMS_DataAccessLayer.dll
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\obj\Debug\net8.0\refint\HMS_DataAccessLayer.dll
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\obj\Debug\net8.0\HMS_DataAccessLayer.pdb
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\obj\Debug\net8.0\HMS_DataAccessLayer.genruntimeconfig.cache
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_DataAccessLayer\obj\Debug\net8.0\ref\HMS_DataAccessLayer.dll

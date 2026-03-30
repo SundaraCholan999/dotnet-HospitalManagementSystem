@@ -1,0 +1,59 @@
+﻿@using HMS_EntityLayer.Entities
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model List<Appointment>
+n@{
+    var patientsList = (ViewBag.Patients as List<SelectListItem>) ?? new List<SelectListItem>();
+}
+<div class="container mt-5 mb-5 modal-dialog-scrollable">
+    <div class="row mb-4">
+        <div class="col-md-6 text-primary fw-bold">
+            <h1>APPOINTMENT LIST</h1>
+        </div>
+        <div class="col-md-6 text-center text-lg-center btn btn-primary w-25 pt-2">
+            <a asp-area = "Admin" asp-controller="Appointment" asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle mr-2"></i>  Create New Appointment
+            </a>
+        </div>
+    </div>
+    <div class="table-responsive shadow-sm">
+        <table class="table table-bordred table-striped align-middle">
+            <thead class="table-primary">
+                <tr class="text-center">
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var obj in Model.OrderBy(a => a.AppointmentId))
+                {
+                    var doctor = doctorsList.FirstOrDefault(d => d.Value == obj.DoctorId.ToString())?.Text ?? obj.DoctorId.ToString();
+                    var patient = patientsList.FirstOrDefault(p => p.Value == obj.PatientId.ToString())?.Text ?? obj.PatientId.ToString();
+                    <tr class="text-center">
+                        <td>@patient</td>
+                        <td>@doctor</td>
+                        <td>@obj.DepartmentId</td>
+                        <td>@obj.AppointmentDate.ToString("g")</td>
+                        <td>@obj.Reason</td>
+                        <td>@obj.Status</td>
+                        <td class="text-center">
+                            <div class="btn-group p-1" role="group">
+                                <a asp-controller="Appointment" asp-action="Edit" asp-route-id="@obj.AppointmentId" class="btn btn-outline-primary">
+                                    <i class="bi bi-pencil-square"></i> Edit
+                                </a>
+                                <a asp-controller="Appointment" asp-action="Delete" asp-route-id="@obj.AppointmentId" class="btn btn-outline-danger">
+                                    <i class="bi bi-trash3"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

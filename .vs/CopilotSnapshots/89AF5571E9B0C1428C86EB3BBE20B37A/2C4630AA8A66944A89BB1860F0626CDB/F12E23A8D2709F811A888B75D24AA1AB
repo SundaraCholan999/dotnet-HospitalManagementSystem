@@ -1,0 +1,98 @@
+﻿using System;
+using System.Security.Cryptography;
+using System.Text;
+using HMS_EntityLayer.Entities;
+
+namespace HospitalManagementSystem_MiniProject.CommonFunctions
+{
+    public class PasswordHashing
+    {
+        /// <summary>
+        /// Encrypts the provided plaintext password using AES (CBC + PKCS7).
+        /// The encryption key is derived from the environment variable "PASSWORD_ENCRYPTION_KEY"; if not present a fallback key is used.
+        /// The returned value is the Base64-encoded IV + ciphertext.
+        /// </summary>
+        public static string EncryptPassword(string password)
+        {
+            if (string.IsNullOrEmpty(password))
+                return string.Empty;
+
+            byte[] key = GetKey();
+
+            using Aes aes = Aes.Create();
+            aes.Key = key;
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
+            aes.GenerateIV();
+
+            using ICryptoTransform encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
+            byte[] plainBytes = Encoding.UTF8.GetBytes(password);
+            byte[] cipherBytes = encryptor.TransformFinalBlock(plainBytes, 0, plainBytes.Length);
+
+            // Prepend IV to cipher bytes
+            byte[] combined = new byte[aes.IV.Length + cipherBytes.Length];
+            Buffer.BlockCopy(aes.IV, 0, combined, 0, aes.IV.Length);
+            Buffer.BlockCopy(cipherBytes, 0, combined, aes.IV.Length, cipherBytes.Length);
+
+            return Convert.ToBase64String(combined);
+        }
+
+        /// <summary>
+        /// Decrypts the provided Base64-encoded IV + ciphertext and returns the plaintext password.
+        /// </summary>
+        public static string DecryptPassword(string encryptedValue)
+        {
+            if (string.IsNullOrEmpty(encryptedValue))
+                return string.Empty;
+
+            byte[] combined;
+            try
+            {
+                combined = Convert.FromBase64String(encryptedValue);
+            }
+            catch
+            {
+                return string.Empty;
+            }
+
+            byte[] key = GetKey();
+
+            using Aes aes = Aes.Create();
+            aes.Key = key;
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
+
+            int ivLength = aes.BlockSize / 8; // 16 bytes for AES
+            if (combined.Length < ivLength)
+                return string.Empty;
+
+            byte[] iv = new byte[ivLength];
+            byte[] cipherBytes = new byte[combined.Length - ivLength];
+
+            Buffer.BlockCopy(combined, 0, iv, 0, ivLength);
+            Buffer.BlockCopy(combined, ivLength, cipherBytes, 0, cipherBytes.Length);
+
+            using ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, iv);
+            try
+            {
+                byte[] plainBytes = decryptor.TransformFinalBlock(cipherBytes, 0, cipherBytes.Length);
+                return Encoding.UTF8.GetString(plainBytes);
+            }
+            catch
+            {
+                return string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// Derives a 256-bit key from an environment secret (or fallback) using SHA-256.
+        /// Set the environment variable "PASSWORD_ENCRYPTION_KEY" in production to a secure secret.
+        /// </summary>
+        private static byte[] GetKey()
+        {
+            string secret = Environment.GetEnvironmentVariable("PASSWORD_ENCRYPTION_KEY") ?? "FallbackSecretKey_ChangeMe!";
+            using SHA256 sha = SHA256.Create();
+            return sha.ComputeHash(Encoding.UTF8.GetBytes(secret));
+        }
+    }
+}

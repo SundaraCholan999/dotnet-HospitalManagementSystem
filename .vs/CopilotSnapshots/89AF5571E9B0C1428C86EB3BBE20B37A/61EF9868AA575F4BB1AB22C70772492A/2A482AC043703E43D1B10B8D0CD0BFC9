@@ -1,0 +1,132 @@
+﻿using HMS_DataAccessLayer.Repository.GenericRepository;
+using HMS_EntityLayer.Entities;
+using Microsoft.AspNetCore.Mvc;
+
+namespace HospitalManagementSystem_MiniProject.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class PatientController : Controller
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        public PatientController(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        public ActionResult Index()
+        {
+            try
+            {
+                IEnumerable<Patient> patients = _unitOfWork.Patients.GetAll();
+                return View(patients.ToList());
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        //public ActionResult Details(Guid id)
+        //{
+        //    try
+        //    {
+        //        if (id == Guid.Empty) return NotFound();
+        //        var patient = _unitOfWork.Patients.Get(p => p.PatientId == id);
+        //        return View(patient);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return NotFound(ex.Message);
+        //    }
+        //}
+
+        public ActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Create(Patient patient)
+        {
+            try
+            {
+                if (patient == null) return View();
+                if (!ModelState.IsValid) return View(patient);
+                _unitOfWork.Patients.Add(patient);
+                _unitOfWork.saveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
+            }
+        }
+
+        public ActionResult Edit(Guid id)
+        {
+            try
+            {
+                if (id == Guid.Empty) return NotFound();
+                var patient = _unitOfWork.Patients.Get(p => p.PatientId == id);
+                return View(patient);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(Patient patient)
+        {
+            try
+            {
+                if (patient == null) return BadRequest();
+                if (!ModelState.IsValid) return View(patient);
+                _unitOfWork.Patients.Update(patient);
+                _unitOfWork.saveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return NotFound();
+            }
+        }
+
+        public IActionResult Delete(Guid id)
+        {
+            try
+            {
+                if (id == Guid.Empty) return NotFound();
+                var patient = _unitOfWork.Patients.Get(p => p.PatientId == id);
+                return View(patient);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeletePost(Guid id)
+        {
+            try
+            {
+                if (id == Guid.Empty) return NotFound();
+                var patient = _unitOfWork.Patients.Get(p => p.PatientId == id);
+                if (patient == null) return NotFound();
+                patient.IsActive = false;
+                _unitOfWork.Patients.Update(patient);
+                _unitOfWork.saveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return NotFound();
+            }
+        }
+    }
+}

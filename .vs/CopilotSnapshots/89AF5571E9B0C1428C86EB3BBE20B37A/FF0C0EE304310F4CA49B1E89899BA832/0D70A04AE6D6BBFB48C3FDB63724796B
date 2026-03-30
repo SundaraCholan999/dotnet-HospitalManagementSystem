@@ -1,0 +1,216 @@
+﻿using HMS_DataAccessLayer.Repository.GenericRepository;
+using HMS_EntityLayer.Entities;
+using HMS_EntityLayer.Static.Enums;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Linq;
+using System;
+using System.Collections.Generic;
+
+namespace HospitalManagementSystem_MiniProject.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class AppointmentController : Controller
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        public AppointmentController(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        public ActionResult Index()
+        {
+            try
+            {
+                var appointments = _unitOfWork.Appointments.GetAll().ToList();
+
+                var doctors = _unitOfWork.Doctors.GetAll().Select(d => new SelectListItem { Value = d.DoctorId.ToString(), Text = d.FirstName + " " + d.LastName }).ToList();
+                var patients = _unitOfWork.Patients.GetAll().Select(p => new SelectListItem { Value = p.PatientId.ToString(), Text = p.PatientName }).ToList();
+
+                ViewBag.Doctors = doctors;
+                ViewBag.Patients = patients;
+                ViewBag.DoctorMap = doctors.ToDictionary(x => x.Value, x => x.Text);
+                ViewBag.PatientMap = patients.ToDictionary(x => x.Value, x => x.Text);
+
+                return View(appointments);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        public ActionResult Details(int id)
+        {
+            try
+            {
+                if (id == 0) return NotFound();
+                var appointment = _unitOfWork.Appointments.Get(a => a.AppointmentId == id);
+                // populate viewbags
+                var doctors = _unitOfWork.Doctors.GetAll().Select(d => new SelectListItem { Value = d.DoctorId.ToString(), Text = d.FirstName + " " + d.LastName }).ToList();
+                var patients = _unitOfWork.Patients.GetAll().Select(p => new SelectListItem { Value = p.PatientId.ToString(), Text = p.PatientName }).ToList();
+                ViewBag.DoctorMap = doctors.ToDictionary(x => x.Value, x => x.Text);
+                ViewBag.PatientMap = patients.ToDictionary(x => x.Value, x => x.Text);
+                return View(appointment);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        public ActionResult Create()
+        {
+            PopulateDropdowns();
+            // Set DepartmentId to an invalid value so the default placeholder shows
+            return View(new Appointment { AppointmentDate = DateTime.Now, DepartmentId = (DepartmentEnum)(-1) });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Create(Appointment appointment)
+        {
+            try
+            {
+                if (appointment == null) return View();
+                if (!ModelState.IsValid)
+                {
+                    PopulateDropdowns();
+                    return View(appointment);
+                }
+
+                _unitOfWork.Appointments.Add(appointment);
+                _unitOfWork.saveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                PopulateDropdowns();
+                return View(appointment);
+            }
+        }
+
+        public ActionResult Edit(int id)
+        {
+            try
+            {
+                if (id == 0) return NotFound();
+                var appointment = _unitOfWork.Appointments.Get(a => a.AppointmentId == id);
+                if (appointment == null) return NotFound();
+                PopulateDropdowns();
+                return View(appointment);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(Appointment appointment)
+        {
+            try
+            {
+                if (appointment == null) return BadRequest();
+                if (!ModelState.IsValid)
+                {
+                    PopulateDropdowns();
+                    return View(appointment);
+                }
+                _unitOfWork.Appointments.Update(appointment);
+                _unitOfWork.saveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                PopulateDropdowns();
+                return NotFound();
+            }
+        }
+
+        public IActionResult Delete(int id)
+        {
+            try
+            {
+                if (id == 0) return NotFound();
+                var appointment = _unitOfWork.Appointments.Get(a => a.AppointmentId == id);
+                // also set maps for display
+                var doctors = _unitOfWork.Doctors.GetAll().Select(d => new SelectListItem { Value = d.DoctorId.ToString(), Text = d.FirstName + " " + d.LastName }).ToList();
+                var patients = _unitOfWork.Patients.GetAll().Select(p => new SelectListItem { Value = p.PatientId.ToString(), Text = p.PatientName }).ToList();
+                ViewBag.DoctorMap = doctors.ToDictionary(x => x.Value, x => x.Text);
+                ViewBag.PatientMap = patients.ToDictionary(x => x.Value, x => x.Text);
+                return View(appointment);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeletePost(int id)
+        {
+            try
+            {
+                if (id == 0) return NotFound();
+                var appointment = _unitOfWork.Appointments.Get(a => a.AppointmentId == id);
+                if (appointment == null) return NotFound();
+                _unitOfWork.Appointments.Remove(appointment);
+                _unitOfWork.saveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return NotFound();
+            }
+        }
+
+        private void PopulateDropdowns()
+        {
+            // Build doctors list and map departments derived from doctor specialty
+            var doctorsFull = _unitOfWork.Doctors.GetAll().Select(d => new
+            {
+                Id = d.DoctorId.ToString(),
+                Name = d.FirstName + " " + d.LastName,
+                Specialty = d.Specialty,
+                Department = (int)MapToDepartment(d.Specialty)
+            }).ToList();
+
+            var patients = _unitOfWork.Patients.GetAll().Select(p => new SelectListItem
+            {
+                Value = p.PatientId.ToString(),
+                Text = p.PatientName
+            }).ToList();
+
+            // For compatibility with existing views, also expose simple select lists and maps
+            var doctorsSelect = doctorsFull.Select(d => new SelectListItem { Value = d.Id, Text = d.Name }).ToList();
+
+            ViewBag.DoctorsFull = doctorsFull;
+            ViewBag.Doctors = doctorsSelect;
+            ViewBag.Patients = patients;
+            ViewBag.DoctorMap = doctorsSelect.ToDictionary(x => x.Value, x => x.Text);
+            ViewBag.PatientMap = patients.ToDictionary(x => x.Value, x => x.Text);
+
+            // Departments enum
+            var departments = Enum.GetValues(typeof(DepartmentEnum))
+                .Cast<DepartmentEnum>()
+                .Select(d => new SelectListItem { Value = ((int)d).ToString(), Text = d.ToString() })
+                .ToList();
+            ViewBag.Departments = departments;
+        }
+
+        private DepartmentEnum MapToDepartment(string specialty)
+        {
+            if (string.IsNullOrWhiteSpace(specialty)) return DepartmentEnum.General;
+            var s = specialty.ToLowerInvariant();
+            if (s.Contains("cardio")) return DepartmentEnum.Cardiology;
+            if (s.Contains("neuro")) return DepartmentEnum.Neurology;
+            if (s.Contains("ortho")) return DepartmentEnum.Orthopedics;
+            if (s.Contains("pediat")) return DepartmentEnum.Pediatrics;
+            // fallback to General
+            return DepartmentEnum.General;
+        }
+    }
+}

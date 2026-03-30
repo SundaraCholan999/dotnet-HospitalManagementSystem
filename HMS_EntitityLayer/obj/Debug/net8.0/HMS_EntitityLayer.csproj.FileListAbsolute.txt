@@ -1,0 +1,11 @@
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_EntitityLayer\obj\Debug\net8.0\HMS_EntitityLayer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_EntitityLayer\obj\Debug\net8.0\HMS_EntitityLayer.AssemblyInfoInputs.cache
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_EntitityLayer\obj\Debug\net8.0\HMS_EntitityLayer.AssemblyInfo.cs
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_EntitityLayer\obj\Debug\net8.0\HMS_EntitityLayer.csproj.CoreCompileInputs.cache
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_EntitityLayer\bin\Debug\net8.0\HMS_EntitityLayer.deps.json
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_EntitityLayer\bin\Debug\net8.0\HMS_EntitityLayer.dll
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_EntitityLayer\bin\Debug\net8.0\HMS_EntitityLayer.pdb
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_EntitityLayer\obj\Debug\net8.0\HMS_EntitityLayer.dll
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_EntitityLayer\obj\Debug\net8.0\refint\HMS_EntitityLayer.dll
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_EntitityLayer\obj\Debug\net8.0\HMS_EntitityLayer.pdb
+C:\Users\SujithK\source\repos\HospitalManagementSystem_MiniProject\HMS_EntitityLayer\obj\Debug\net8.0\ref\HMS_EntitityLayer.dll

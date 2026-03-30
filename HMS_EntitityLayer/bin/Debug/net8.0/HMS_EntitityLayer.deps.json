@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "HMS_EntitityLayer/1.0.0": {
+        "runtime": {
+          "HMS_EntitityLayer.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "HMS_EntitityLayer/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

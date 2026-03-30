@@ -1,0 +1,182 @@
+﻿using HMS_DataAccessLayer.Repository.GenericRepository;
+using HMS_EntityLayer.Entities;
+using HMS_EntityLayer.Static.Enums;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Linq;
+using System;
+
+namespace HospitalManagementSystem_MiniProject.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class AppointmentController : Controller
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        public AppointmentController(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        public ActionResult Index()
+        {
+            try
+            {
+                var appointments = _unitOfWork.Appointments.GetAll().ToList();
+
+                // populate viewbags to show names in list
+                ViewBag.Doctors = _unitOfWork.Doctors.GetAll().Select(d => new SelectListItem { Value = d.DoctorId.ToString(), Text = d.FirstName + " " + d.LastName }).ToList();
+                ViewBag.Patients = _unitOfWork.Patients.GetAll().Select(p => new SelectListItem { Value = p.PatientId.ToString(), Text = p.PatientName }).ToList();
+
+                return View(appointments);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        public ActionResult Details(int id)
+        {
+            try
+            {
+                if (id == 0) return NotFound();
+                var appointment = _unitOfWork.Appointments.Get(a => a.AppointmentId == id);
+                // populate viewbags
+                ViewBag.Doctors = _unitOfWork.Doctors.GetAll().Select(d => new SelectListItem { Value = d.DoctorId.ToString(), Text = d.FirstName + " " + d.LastName }).ToList();
+                ViewBag.Patients = _unitOfWork.Patients.GetAll().Select(p => new SelectListItem { Value = p.PatientId.ToString(), Text = p.PatientName }).ToList();
+                return View(appointment);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        public ActionResult Create()
+        {
+            PopulateDropdowns();
+            return View(new Appointment { AppointmentDate = DateTime.Now });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Create(Appointment appointment)
+        {
+            try
+            {
+                if (appointment == null) return View();
+                if (!ModelState.IsValid)
+                {
+                    PopulateDropdowns();
+                    return View(appointment);
+                }
+
+                _unitOfWork.Appointments.Add(appointment);
+                _unitOfWork.saveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                PopulateDropdowns();
+                return View(appointment);
+            }
+        }
+
+        public ActionResult Edit(int id)
+        {
+            try
+            {
+                if (id == 0) return NotFound();
+                var appointment = _unitOfWork.Appointments.Get(a => a.AppointmentId == id);
+                if (appointment == null) return NotFound();
+                PopulateDropdowns();
+                return View(appointment);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(Appointment appointment)
+        {
+            try
+            {
+                if (appointment == null) return BadRequest();
+                if (!ModelState.IsValid)
+                {
+                    PopulateDropdowns();
+                    return View(appointment);
+                }
+                _unitOfWork.Appointments.Update(appointment);
+                _unitOfWork.saveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                PopulateDropdowns();
+                return NotFound();
+            }
+        }
+
+        public IActionResult Delete(int id)
+        {
+            try
+            {
+                if (id == 0) return NotFound();
+                var appointment = _unitOfWork.Appointments.Get(a => a.AppointmentId == id);
+                return View(appointment);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeletePost(int id)
+        {
+            try
+            {
+                if (id == 0) return NotFound();
+                var appointment = _unitOfWork.Appointments.Get(a => a.AppointmentId == id);
+                if (appointment == null) return NotFound();
+                _unitOfWork.Appointments.Remove(appointment);
+                _unitOfWork.saveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return NotFound();
+            }
+        }
+
+        private void PopulateDropdowns()
+        {
+            var doctors = _unitOfWork.Doctors.GetAll().Select(d => new SelectListItem
+            {
+                Value = d.DoctorId.ToString(),
+                Text = d.FirstName + " " + d.LastName
+            }).ToList();
+
+            var patients = _unitOfWork.Patients.GetAll().Select(p => new SelectListItem
+            {
+                Value = p.PatientId.ToString(),
+                Text = p.PatientName
+            }).ToList();
+
+            ViewBag.Doctors = doctors;
+            ViewBag.Patients = patients;
+
+            // Departments enum
+            var departments = Enum.GetValues(typeof(DepartmentEnum))
+                .Cast<DepartmentEnum>()
+                .Select(d => new SelectListItem { Value = ((int)d).ToString(), Text = d.ToString() })
+                .ToList();
+            ViewBag.Departments = departments;
+        }
+    }
+}
